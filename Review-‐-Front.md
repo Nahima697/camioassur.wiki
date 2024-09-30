@@ -72,7 +72,7 @@ En lisant en diagonal cet article, je trouve qu'il résume bien les avantages de
 
 La gestion des erreurs est problématique. Aujourd'hui, tout se fait via des messages d'erreur dans la console du navigateur web. Il y a beaucoup de `console.log()`. Dans un projet idéal, on écrit des message dans la console uniquement avec des `console.error()` lors d'erreur importante non managée (par exemple une requête au backend a échoué à cause d'un problème inconnu). Dans le cas contraire, on affiche explicitement un message d'erreur à l'utilisateur, via une snackbar par exemple, et on affiche à la place du composant censé recevoir les données qu'il y a eu une erreur.
 
-#### 🚩 Cycle de vie React / Custom Hooks
+#### 🚩🚩 Cycle de vie React / Custom Hooks
 
 En lisant ton code, je me rends compte que tu n'as pas compris tout l'enjeux des `useEffect `et comment ils fonctionnent. As-tu remarqué que dans ta console il y avait plusieurs fois les même messages à la suite alors que tu n'as pas cliqué sur quoique ce soit ?
 

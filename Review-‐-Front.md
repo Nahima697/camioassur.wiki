@@ -20,11 +20,13 @@
 - 🚩🚩 un dossier `models` contenant la déclaration des classes que tu utilises à travers ton projet. Même si tu codes en javascript, tu restes en React. Selon moi, il est essentiel de se tenir à la déclaration de tes classes. Par exemple, tu manipules des objets 'Appointement' mais ces derniers ne sont déclarés nul-part. Il est impossible en relisant le front de savoir ce que tu affiches ni les champs qui composent tes objets.
 - 🚩🚩 dans tes services (ceux qui le sont vraiment), il n'y a aucun DTO (Data Transfer Object). Actuellement, les données que tu reçois de l'API sont directement utilisées dans l'affichage. Cela veut dire que tu ne contrôles pas ce qui rentre ou sort de ton API. Tu m'avais dit que tu travaillais à en ajouter, je ne précise pas plus.
 - 🚩🚩 un dossier `assets` contenant les ressources telles que les images de ton projet. J'ai remarqué dans ton composant `HeroImage` que tu référençais une image depuis une url directement. Cela signifie que l'image ne s'affichera pas si le navigateur n'a pas accès à cette url. Il est plus avisé de posséder et servir toutes les ressources.
+- 🚩 un dossier `styles` ou `themes` contenant les valeurs des styles les plus utilisés du site. C'est une manière de déclarer des valeurs à un endroit unique et d'y faire référence à plusieurs autres endroits du code au lieu de copier/coller.
 
 #### Remarques désordonnées par rapport à la structure du projet:
 - 🚩 Il a une fonction de vue `CalendarApi` dans le répertoire `services`. Ce n'est pas un service. Il contient d'ailleurs un appel direct à l'API sans protection. Cet appel est également répété plusieurs fois à cause du `useEffect`.
 - 🚩🚩 Tes services font référence à une variable d'environnement appelée `REACT_APP_API_URL` cependant le fichier de variables d'environnement `.env` n'est pas versionné (aka il n'est pas sur le repo). Il est même ignoré dans le `.gitignore` global.
 - je ferais un sous-dossier **par** composant dans le dossier `components`. C'est utile lorsque les composants font deux fichiers ou plus (.css et .js)
+- selon moi, ton `navbar.js` n'est pas un composant, c'est à dire qu'il n'est pas réutilisé à plusieurs reprises dans ton code dans le même esprit qu'un bouton ou qu'un titre customisé. Il appartiendrait plutôt au layout de ton site, donc selon moi devrait être placé dans un dossier `layout`. Pour ne pas gérer des dizaines de fichiers, il pourrait se trouver dans `themes` cité ci-dessus.
 
 ## 🔷 Dépendances du projet
 

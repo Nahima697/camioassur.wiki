@@ -1,4 +1,5 @@
 ⏳ Review In Progress...
+> Ces premiers retours sont faits sans avoir exécuté la solution en local.
 
 # 🔶 Review front-end
 

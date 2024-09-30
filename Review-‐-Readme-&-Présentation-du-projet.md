@@ -26,6 +26,14 @@ Puisque ton projet (repository) comporte en réalité deux projets, front et bac
 
 Actuellement, ce sont les readme par défaut des technologies que tu as utilisé. Maintenant, il faut les mettre à jour pour enlever les parties 'tutoriel' et modifier les commandes présentées pour qu'elles collent à ton projet.
 
+## 🔷 Le `.gitignore`
+
+Attention au `.gitignore` qui est incohérent avec son contenu. Généralement, on ne met pas de `.gitignore` à la racine du repository lorsqu'il comprend plusieurs projets, sauf si il y a des fichiers très redondants.
+
+Dans ton cas, ce `.gitignore` n'est pas utile pour deux raisons:
+- il ignore des fichiers spécifiques aux projets (`.env` et `node_modules`): ces fichiers ignorés devraient se trouver dans le `.gitignore` des projets, pas celui du repository.
+- il ignore un fichier `docker-compose.yml` alors que ce même fichier existe déjà sur le repository: c'est incohérent.
+
 ## 🔷 Les badges
 
 Sur certains repositories, tu peux voir des badges. Ce sont de petites widget qui exposent des indicateurs du projet comme la licence, le nombre de tickets ouverts, la ou les technologies utilisées et de façon plus importante l'état de la CI/CD, l'avancement des tests, etc.

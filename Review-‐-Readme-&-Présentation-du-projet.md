@@ -30,9 +30,15 @@ Actuellement, ce sont les readme par défaut des technologies que tu as utilisé
 
 Sur certains repositories, tu peux voir des badges. Ce sont de petites widget qui exposent des indicateurs du projet comme la licence, le nombre de tickets ouverts, la ou les technologies utilisées et de façon plus importante l'état de la CI/CD, l'avancement des tests, etc.
 
+## 🔷 L'orthographe et la langue
+
+Attention au franglais ! Je vois assez souvent de l'inconsistance dans les textes que tu écris. Dans les messages des commit par exemple, je trouve souvent un commit en français suivi d'un commit en anglais !
+
+Attention également aux fautes d'orthographes en anglais.
+
 ## ⬜ Ressources & exemples
 
-Voici quelques exemples sur lesquels tu peux t'appuyer pour améliorer la présentation de ton répo:
+Voici quelques exemples sur lesquels tu peux t'appuyer pour améliorer la présentation de ton repository :
 - [Exemple 1 (badges, licence, table of contents)](https://github.com/othneildrew/Best-README-Template?tab=readme-ov-file)
 - [Exemple 2 (minimum)](https://gist.github.com/DomPizzie/7a5ff55ffa9081f2de27c315f5018afc)
 

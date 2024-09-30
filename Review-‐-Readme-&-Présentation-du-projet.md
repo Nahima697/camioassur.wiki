@@ -20,6 +20,12 @@ Même si il s'agit d'une des licences les plus permissives (MIT par exemple), el
 
 Si la licence n'est pas suffisante pour toi, tu peux également y ajouter un copyright ©️. Le copyright force quiconque utilise ton code à citer l'origine de ton code, aka ce repository.
 
+## 🔷 Plusieurs readme !
+
+Puisque ton projet (repository) comporte en réalité deux projets, front et backend, il est essentiel de customiser les readme se trouvant dans les répertoires respectifs du front et du back. 
+
+Actuellement, ce sont les readme par défaut des technologies que tu as utilisé. Maintenant, il faut les mettre à jour pour enlever les parties 'tutoriel' et modifier les commandes présentées pour qu'elles collent à ton projet.
+
 ## 🔷 Les badges
 
 Sur certains repositories, tu peux voir des badges. Ce sont de petites widget qui exposent des indicateurs du projet comme la licence, le nombre de tickets ouverts, la ou les technologies utilisées et de façon plus importante l'état de la CI/CD, l'avancement des tests, etc.

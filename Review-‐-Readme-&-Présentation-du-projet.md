@@ -10,7 +10,7 @@ Il manque des sections importantes dans le readme:
 - les **crédits**: aucun nom/aucun auteur n'est cité.
 - la **licence**: cf. partie suivante.
 
-> D'un point de vue plus personnel, je trouve que la partie concernant la mise en place du Docker n'est pas nécessaire. Elle peut être citée bien sûr, mais on peut également lancer ton projet directement avec les commandes `npm`, ce que je pense la majorité des reviewers feront.
+> D'un point de vue plus personnel, je trouve que la partie concernant la mise en place du Docker n'est pas nécessaire. Elle peut être citée bien sûr puisque c'est important de mentionner que la solution fonctionne dans un environnement conteneurisé. On peut également lancer ton projet directement avec les commandes `npm`: je pense que c'est ce que la majorité des reviewers feront.
 
 ## 🔷 La licence
 

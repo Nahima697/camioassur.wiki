@@ -16,7 +16,7 @@ Il manque des sections importantes dans le readme:
 
 Il **faut toujours** choisir une licence quand tu présentes un projet publiquement. Elle s'écrit dans un fichier `LICENSE.txt` à la racine du repo.
 
-Même si il s'agit de la licence la plus permissive (MIT), elle doit figurer dans le readme et dans les paramètres du repo. Si tu refuses que le projet soit repris par n'importe qui sans ton consentement, par exemple tu ne souhaites pas qu'un individu de quelconque entreprise copie/colle ton code mais plutôt entre en contact avec toi pour utiliser ton projet, tu peux choisir des licences plus restrictives.
+Même si il s'agit d'une des licences les plus permissives (MIT par exemple), elle doit figurer dans le readme et dans les paramètres du repo. Si tu refuses que le projet soit repris par n'importe qui sans ton consentement, par exemple tu ne souhaites pas qu'un individu de quelconque entreprise copie/colle ton code mais plutôt entre en contact avec toi pour utiliser ton projet, tu peux choisir des licences plus restrictives.
 
 Si la licence n'est pas suffisante pour toi, tu peux également y ajouter un copyright ©️. Le copyright force quiconque utilise ton code à citer l'origine de ton code, aka ce repository.
 

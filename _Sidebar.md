@@ -1,3 +1,3 @@
 - Home
 - Review
-  - [Readme & Présentation du projet](/Review-‐-Readme-&-Présentation-du-projet)
+  - [Readme & Présentation du projet](Review-‐-Readme-&-Présentation-du-projet)

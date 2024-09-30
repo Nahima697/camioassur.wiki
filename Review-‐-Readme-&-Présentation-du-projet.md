@@ -2,9 +2,11 @@
 
 La présentation du projet dans le readme et la page d'accueil du GitHub donne assez rapidement la couleur vis-à-vis de la qualité du projet et de l'investissement du contributeur principal.
 
+> Les points les plus importants selon moi seront marqués d'un 🚩.
+
 ## 🔷 Mise en forme du readme
 
-Il manque des sections importantes dans le readme:
+🚩 Il manque des sections importantes dans le readme: 
 - l'**environnement technique**: ici il est caché. Explique en 1-2 phrases pourquoi tu as utilisé ces technologies.
 - la **description du projet**: quelle est la raison de vivre du projet ? Même si il s'agit d'un projet d'apprentissage ou un projet port-folio, écris quelques lignes à ce sujet.
 - les **crédits**: aucun nom/aucun auteur n'est cité.
@@ -14,7 +16,7 @@ Il manque des sections importantes dans le readme:
 
 ## 🔷 La licence
 
-Il **faut toujours** choisir une licence quand tu présentes un projet publiquement. Elle s'écrit dans un fichier `LICENSE.txt` à la racine du repo.
+🚩 Il **faut toujours** choisir une licence quand tu présentes un projet publiquement. Elle s'écrit dans un fichier `LICENSE.txt` à la racine du repo.
 
 Même si il s'agit d'une des licences les plus permissives (MIT par exemple), elle doit figurer dans le readme et dans les paramètres du repo. Si tu refuses que le projet soit repris par n'importe qui sans ton consentement, par exemple tu ne souhaites pas qu'un individu de quelconque entreprise copie/colle ton code mais plutôt entre en contact avec toi pour utiliser ton projet, tu peux choisir des licences plus restrictives.
 
@@ -22,7 +24,7 @@ Si la licence n'est pas suffisante pour toi, tu peux également y ajouter un cop
 
 ## 🔷 Plusieurs readme !
 
-Puisque ton projet (repository) comporte en réalité deux projets, front et backend, il est essentiel de customiser les readme se trouvant dans les répertoires respectifs du front et du back. 
+🚩 Puisque ton projet (repository) comporte en réalité deux projets, front et backend, il est essentiel de customiser les readme se trouvant dans les répertoires respectifs du front et du back. 
 
 Actuellement, ce sont les readme par défaut des technologies que tu as utilisé. Maintenant, il faut les mettre à jour pour enlever les parties 'tutoriel' et modifier les commandes présentées pour qu'elles collent à ton projet.
 
@@ -40,7 +42,7 @@ Sur certains repositories, tu peux voir des badges. Ce sont de petites widget qu
 
 ## 🔷 L'orthographe et la langue
 
-Attention au franglais ! Je vois assez souvent de l'inconsistance dans les textes que tu écris. Dans les messages des commit par exemple, je trouve souvent un commit en français suivi d'un commit en anglais !
+🚩 Attention au franglais ! Je vois assez souvent de l'inconsistance dans les textes que tu écris. Dans les messages des commit par exemple, je trouve souvent un commit en français suivi d'un commit en anglais !
 
 Attention également aux fautes d'orthographes en anglais.
 

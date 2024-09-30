@@ -19,10 +19,12 @@
 #### Il manque cependant quelques bouts d'architecture essentiels:
 - 🚩🚩 un dossier `models` contenant la déclaration des classes que tu utilises à travers ton projet. Même si tu codes en javascript, tu restes en React. Selon moi, il est essentiel de se tenir à la déclaration de tes classes. Par exemple, tu manipules des objets 'Appointement' mais ces derniers ne sont déclarés nul-part. Il est impossible en relisant le front de savoir ce que tu affiches, les champs qui composent tes objets.
 - 🚩🚩 dans tes services (ceux qui le sont vraiment), il n'y a aucun DTO (Data Transfer Object). Actuellement, les données que tu reçois de l'API sont directement utilisées dans l'affichage. Cela veut dire que tu ne contrôles pas ce qui rentre ou sort de ton API. Tu m'avais dit que tu travaillais à en ajouter, je ne précise pas plus.
+- 🚩🚩 un dossier `assets` contenant les ressources telles que les images de ton projet. J'ai remarqué dans ton composant `HeroImage` que tu référençais une image depuis une url directement. Cela signifie que l'image ne s'affichera pas si le navigateur n'a pas accès à cette url. Il est plus avisé de posséder et servir toutes les ressources.
 
 #### Remarques désordonnées par rapport à la structure du projet:
 - 🚩 Il a une fonction de vue `CalendarApi` dans le répertoire `services`. Ce n'est pas un service. Il contient d'ailleurs un appel direct à l'API sans protection. Cet appel est également répété plusieurs fois à cause du `useEffect`.
 - 🚩🚩 Tes services font référence à une variable d'environnement appelée `REACT_APP_API_URL` cependant le fichier de variables d'environnement `.env` n'est pas versionné (aka il n'est pas sur le repo). Il est même ignoré dans le `.gitignore` global.
+- je ferais un sous-dossier **par** composant dans le dossier `components`. C'est utile lorsque les composants font deux fichiers ou plus (.css et .js)
 
 ## 🔷 Dépendances du projet
 
@@ -76,3 +78,9 @@ Dans un projet idéal, on segmente les opérations qui vont ensemble dans des ho
 Dans ton `AppointementForm` par exemple, tu appelles la fonction `getAvailableSlotsByBridge` dans le `useEffect` si et seulement si ton `event` et ton `bridgeId` existent. Est-ce que cette fonction ne mériterait pas son propre hook ayant pour dépendance l'objet `event` ?
 
 Je t'invite à lire en détail la page de [documentation associée](https://react.dev/reference/react/useEffect). Tu pourrais également [créer tes propres hooks](https://react.dev/reference/react/useEffect#wrapping-effects-in-custom-hooks) pour corriger les problèmes de cycle de vie.
+
+#### Organisation du code
+
+Tes fichiers possèdent beaucoup de lignes de code chacun. C'est la plupart du temps signe d'une mauvaise organisation. C'est également très désagréable de chercher une information précise dans un fichier long, d'autant plus lorsqu'une fonction fait plus d'une centaine de ligne (`appointmentForm.js` par exemple). 
+
+Je t'invite à regarder le paquet ESLint ([documentation ici](https://eslint.org/)). Il s'agit d'un paquet de développement qui aide à l'organisation du code en lançant des erreurs lorsque des bonnes pratiques de codes ne sont pas respectées. Par exemple, il râle lorsqu'une variable est déclarée mais pas utilisée, lorsqu'un import n'est pas utile, etc. Combiné avec Typescript, ton code sera très propre et facile à relire.

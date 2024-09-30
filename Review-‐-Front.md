@@ -1,8 +1,8 @@
 ⏳ Review In Progress...
 
-> Les points les plus importants selon moi seront marqués d'un 🚩.
-
 # 🔶 Review front-end
+
+> Les points les plus importants selon moi seront marqués d'un 🚩.
 
 ## 🔷 Readme
 
@@ -11,13 +11,13 @@
 ## 🔷 Structure du projet
 
 #### La structure du projet est raisonnable. 
-- on trouve bien un `Dockerfile `et un `.dockerignore` à la racine.
+- on trouve bien un `Dockerfile` et un `.dockerignore` à la racine.
 - un `.gitignore` supplémentaire à la racine
 - un dossier `src` contenant le code source et un dossier `public` pour le root du projet.
 - dans le dossier `src` des sous-dossiers `components`, `scene` et `services` ayant chacun leur rôle, très bien.
 
 #### Il manque cependant quelques bouts d'architecture essentiels:
-- 🚩🚩 un dossier `models` contenant la déclaration des classes que tu utilises à travers ton projet. Même si tu codes en javascript, tu restes en React. Selon moi, il est essentiel de se tenir à la déclaration de tes classes. Par exemple, tu manipules des objets 'Appointement' mais ces derniers ne sont déclarés nul-part. Il est impossible en relisant le front de savoir ce que tu affiches, les champs qui composent tes objets.
+- 🚩🚩 un dossier `models` contenant la déclaration des classes que tu utilises à travers ton projet. Même si tu codes en javascript, tu restes en React. Selon moi, il est essentiel de se tenir à la déclaration de tes classes. Par exemple, tu manipules des objets 'Appointement' mais ces derniers ne sont déclarés nul-part. Il est impossible en relisant le front de savoir ce que tu affiches ni les champs qui composent tes objets.
 - 🚩🚩 dans tes services (ceux qui le sont vraiment), il n'y a aucun DTO (Data Transfer Object). Actuellement, les données que tu reçois de l'API sont directement utilisées dans l'affichage. Cela veut dire que tu ne contrôles pas ce qui rentre ou sort de ton API. Tu m'avais dit que tu travaillais à en ajouter, je ne précise pas plus.
 - 🚩🚩 un dossier `assets` contenant les ressources telles que les images de ton projet. J'ai remarqué dans ton composant `HeroImage` que tu référençais une image depuis une url directement. Cela signifie que l'image ne s'affichera pas si le navigateur n'a pas accès à cette url. Il est plus avisé de posséder et servir toutes les ressources.
 
@@ -67,15 +67,15 @@ En lisant en diagonal cet article, je trouve qu'il résume bien les avantages de
 
 #### 🚩 Gestion des erreurs
 
-La gestion des erreurs est problématique. Aujourd'hui, tout se fait via des messages d'erreur dans la console du navigateur web. Il y a beaucoup de `console.log()`. Dans un projet idéal, on écrit des message dans la console uniquement avec des `console.error()` lors d'erreur importante non managé (par exemple une requête au backend a échoué à cause d'un problème inconnu). Dans le cas contraire, on affiche explicitement un message d'erreur à l'utilisateur, via une snackbar par exemple, et on affiche à la place du composant censé recevoir les données qu'il y a eu une erreur.
+La gestion des erreurs est problématique. Aujourd'hui, tout se fait via des messages d'erreur dans la console du navigateur web. Il y a beaucoup de `console.log()`. Dans un projet idéal, on écrit des message dans la console uniquement avec des `console.error()` lors d'erreur importante non managée (par exemple une requête au backend a échoué à cause d'un problème inconnu). Dans le cas contraire, on affiche explicitement un message d'erreur à l'utilisateur, via une snackbar par exemple, et on affiche à la place du composant censé recevoir les données qu'il y a eu une erreur.
 
 #### 🚩 Cycle de vie React / Custom Hooks
 
 En lisant ton code, je me rends compte que tu n'as pas compris tout l'enjeux des `useEffect `et comment ils fonctionnent. As-tu remarqué que dans ta console il y avait plusieurs fois les même messages à la suite alors que tu n'as pas cliqué sur quoique ce soit ?
 
-Dans un projet idéal, on segmente les opérations qui vont ensemble dans des hook séparés, et on n'appelle le code que lorsqu'on en a besoin. En regardant ton projet, tu mets souvent tout le code dans un `useEffect`. Or, cette fonction est appelée très souvent et dans un grand nombre de situations, mais dans ton cas pas aux meilleurs moments. `
+Dans un projet idéal, on segmente les opérations qui vont ensemble dans des hook séparés, et on n'appelle le code que lorsqu'on en a besoin. En regardant ton projet, tu mets souvent tout le code dans un `useEffect`. Or, cette fonction est appelée très souvent et dans un grand nombre de situations, mais dans ton cas pas aux meilleurs moments.
 
-Dans ton `AppointementForm` par exemple, tu appelles la fonction `getAvailableSlotsByBridge` dans le `useEffect` si et seulement si ton `event` et ton `bridgeId` existent. Est-ce que cette fonction ne mériterait pas son propre hook ayant pour dépendance l'objet `event` ?
+Dans ton `AppointmentForm` par exemple, tu appelles la fonction `getAvailableSlotsByBridge` dans le `useEffect` si et seulement si ton `event` et ton `bridgeId` existent. Est-ce que cette fonction ne mériterait pas son propre hook ayant pour dépendance l'objet `event` ?
 
 Je t'invite à lire en détail la page de [documentation associée](https://react.dev/reference/react/useEffect). Tu pourrais également [créer tes propres hooks](https://react.dev/reference/react/useEffect#wrapping-effects-in-custom-hooks) pour corriger les problèmes de cycle de vie.
 
@@ -84,3 +84,7 @@ Je t'invite à lire en détail la page de [documentation associée](https://reac
 Tes fichiers possèdent beaucoup de lignes de code chacun. C'est la plupart du temps signe d'une mauvaise organisation. C'est également très désagréable de chercher une information précise dans un fichier long, d'autant plus lorsqu'une fonction fait plus d'une centaine de ligne (`appointmentForm.js` par exemple). 
 
 Je t'invite à regarder le paquet ESLint ([documentation ici](https://eslint.org/)). Il s'agit d'un paquet de développement qui aide à l'organisation du code en lançant des erreurs lorsque des bonnes pratiques de codes ne sont pas respectées. Par exemple, il râle lorsqu'une variable est déclarée mais pas utilisée, lorsqu'un import n'est pas utile, etc. Combiné avec Typescript, ton code sera très propre et facile à relire.
+
+#### Tests ?
+
+De mon point de vue, il n'est pas utile de tester le frontend lorsqu'il fait **purement de l'affichage**. C'est à dire qu'il ne recalcule pas les informations reçues du backend pour les afficher à l'utilisateur. C'est ton cas ici. 

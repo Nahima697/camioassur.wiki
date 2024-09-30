@@ -51,3 +51,28 @@ Dans ce genre de scénario, tu as deux possibilités:
 
 ## 🔷 Technique
 
+#### Javascript vs Typescript
+
+Ton code est entièrement en JS. Je ne te cache pas que je déteste ce langage puisque faussement trop permissif. C'est pour moi un langage où tu peux te permettre de faire n'importe quoi avec tes objets sous couvert qu'ils ne sont pas fortement typés. C'est un point 'fort' du langage qui selon moi participe au fait de ne pas avoir un code propre. 
+
+En prenant un exemple, tu manipules les résultats de tes services sans avoir explicitement quels champs possèdent tes objets. Il est donc extrêmement compliqué de savoir quelle donnée tu es censée manipuler dans quel écran.
+
+Je t'invite à regarder le Typescript. Il s'agit d'une 'surcouche' javascript qui permet de manipuler des objets typés, et donc être cohérent dans son code. Cela participe grandement à avoir un code maintenable et de qualité, surtout quand tu espères que quelqu'un d'autre relise ton code.
+
+En lisant en diagonal cet article, je trouve qu'il résume bien les avantages de Typescript: [article](https://hackernoon.com/how-to-migrate-a-react-project-from-javascript-to-typescript).
+
+> De mon côté, je refuse systématiquement de travailler sur des projets en pure javascript pour les mêmes raisons. Il m'est arrivé de reprendre une fois un très petit projet javascript. La première étape de la reprise était de convertir le projet en Typescript 😆. 
+
+#### 🚩 Gestion des erreurs
+
+La gestion des erreurs est problématique. Aujourd'hui, tout se fait via des messages d'erreur dans la console du navigateur web. Il y a beaucoup de `console.log()`. Dans un projet idéal, on écrit des message dans la console uniquement avec des `console.error()` lors d'erreur importante non managé (par exemple une requête au backend a échoué à cause d'un problème inconnu). Dans le cas contraire, on affiche explicitement un message d'erreur à l'utilisateur, via une snackbar par exemple, et on affiche à la place du composant censé recevoir les données qu'il y a eu une erreur.
+
+#### 🚩 Cycle de vie React / Custom Hooks
+
+En lisant ton code, je me rends compte que tu n'as pas compris tout l'enjeux des `useEffect `et comment ils fonctionnent. As-tu remarqué que dans ta console il y avait plusieurs fois les même messages à la suite alors que tu n'as pas cliqué sur quoique ce soit ?
+
+Dans un projet idéal, on segmente les opérations qui vont ensemble dans des hook séparés, et on n'appelle le code que lorsqu'on en a besoin. En regardant ton projet, tu mets souvent tout le code dans un `useEffect`. Or, cette fonction est appelée très souvent et dans un grand nombre de situations, mais dans ton cas pas aux meilleurs moments. `
+
+Dans ton `AppointementForm` par exemple, tu appelles la fonction `getAvailableSlotsByBridge` dans le `useEffect` si et seulement si ton `event` et ton `bridgeId` existent. Est-ce que cette fonction ne mériterait pas son propre hook ayant pour dépendance l'objet `event` ?
+
+Je t'invite à lire en détail la page de [documentation associée](https://react.dev/reference/react/useEffect). Tu pourrais également [créer tes propres hooks](https://react.dev/reference/react/useEffect#wrapping-effects-in-custom-hooks) pour corriger les problèmes de cycle de vie.

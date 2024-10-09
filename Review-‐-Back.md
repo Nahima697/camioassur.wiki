@@ -72,8 +72,6 @@ Dans ce genre de scénario, tu as deux possibilités:
 
 ## 🔷 Technique
 
-#### 🚩🚩🚩 Tests ?
-
 #### Javascript vs Typescript
 
 Ton code est entièrement en JS. Je ne te cache pas que je déteste ce langage puisque faussement trop permissif. C'est pour moi un langage où tu peux te permettre de faire n'importe quoi avec tes objets sous couvert qu'ils ne sont pas fortement typés. C'est un point 'fort' du langage qui selon moi participe au fait de ne pas avoir un code propre. 
@@ -86,11 +84,15 @@ En lisant en diagonal cet article, je trouve qu'il résume bien les avantages de
 
 > De mon côté, je refuse systématiquement de travailler sur des projets en pure javascript pour les mêmes raisons. Il m'est arrivé de reprendre une fois un très petit projet javascript. La première étape de la reprise était de convertir le projet en Typescript 😆. 
 
-#### 🚩 Gestion des erreurs
+#### 🚩🚩 Gestion des erreurs
 
 ⏳ WIP
 
-#### Organisation du code
+#### 🚩🚩🚩 Tests
+
+⏳ WIP
+
+#### Qualité de l'écriture du code
 
 Je t'invite à regarder le paquet ESLint ([documentation ici](https://eslint.org/)). Il s'agit d'un paquet de développement qui aide à l'organisation du code en lançant des erreurs lorsque des bonnes pratiques de codes ne sont pas respectées. Par exemple, il râle lorsqu'une variable est déclarée mais pas utilisée, lorsqu'un import n'est pas utile, etc. Combiné avec Typescript, ton code sera très propre et facile à relire.
 

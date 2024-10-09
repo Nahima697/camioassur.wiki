@@ -26,6 +26,7 @@
 #### Remarques désordonnées par rapport à la structure du projet:
 - 🚩 Il a une fonction de vue `CalendarApi` dans le répertoire `services`. Ce n'est pas un service. Il contient d'ailleurs un appel direct à l'API sans protection. Cet appel est également répété plusieurs fois à cause du `useEffect`.
 - 🚩🚩 Tes services font référence à une variable d'environnement appelée `REACT_APP_API_URL` cependant le fichier de variables d'environnement `.env` n'est pas versionné (aka il n'est pas sur le repo). Il est même ignoré dans le `.gitignore` global.
+- 🚩🚩 Le fichier `.env` n'étant pas versionné, je t'invite à ajouter un fichier `.env-example` contenant la déclaration de tes variables d'environnement sans valeur, afin que les testeurs puissent savoir quelles variables ils doivent déclarer. Dans ce cas, il faut également préciser où trouver les valeurs à renseigner dans le readme.
 - je ferais un sous-dossier **par** composant dans le dossier `components`. C'est utile lorsque les composants font deux fichiers ou plus (.css et .js)
 - selon moi, ton `navbar.js` n'est pas un composant, c'est à dire qu'il n'est pas réutilisé à plusieurs reprises dans ton code dans le même esprit qu'un bouton ou qu'un titre customisé. Il appartiendrait plutôt au layout de ton site, donc selon moi devrait être placé dans un dossier `layout`. Pour ne pas gérer des dizaines de fichiers, il pourrait se trouver dans `themes` cité ci-dessus.
 

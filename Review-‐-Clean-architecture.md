@@ -151,3 +151,74 @@ Enfin, tous les acteurs sont appelés dans le sens inverse, chacun transformant 
 - le controller reçoit le Model du service, le convertit/crée un DTO en fonction et envoie la réponse au front-end.
 
 ### 🔷 Et d'un point de vue du code ?
+
+Pour commencer simplement, on crée un dossier `src` qui contiendra notre code source.
+
+```
+.
+└── src
+```
+
+On y ajoute un dossier contenant nos Models, et de la même façon un dossier contenant nos DTOs. On les place à la racine puisque ces objets sont susceptibles d'êtres utilisés par plusieurs controller ou services à travers l'API.
+
+```
+.
+└── src/
+    ├── models/
+    │   ├── bank-account.ts
+    │   └── money-transaction.ts
+    └── dtos/
+        └── bank-account.dto.ts
+```
+
+A partir d'ici, deux choix sont possibles. On peut grouper les controllers ensemble, les services ensemble et les repository ensemble (solution A): séparer les classes par responsabilité. C'est très utile quand on souhaite gérer plusieurs variantes d'une même responsabilité. 
+
+Par exemple, lorsqu'on veut gérer plusieurs systèmes de persistance, on crée un dossier `repository-mongo` et un autre `repository-postgre`: tout le code propre à chaque système de persistance se trouve au même endroit.
+
+```
+//solution A
+.
+└── src/
+    ├── models/
+    │   ├── bank-account.ts
+    │   └── money-transaction.ts
+    ├── dtos/
+    │   └── bank-account.dto.ts
+    ├── controllers/
+    │   ├── bank-account.controller.ts
+    │   └── money-transaction.controller.ts
+    ├── services/
+    │   ├── bank-account.service.ts
+    │   └── money-transaction.service.ts
+    └── repository/
+        ├── bank-account.repository.ts
+        └── money-transaction.repository.ts
+```
+
+On peut également décider de séparer les fichiers par branche métier: tout ce qui concerne les BankAccount ensemble (solution B). Ce système est très répandu dans les API écrites en Typescript. Attention cependant, cela devient plus compliqué à gérer lorsque un service doit manipuler plusieurs objets métiers différents. Dans ce cas, on peut également placer les DTOs dans ces branches de dossier.
+
+```
+//solution B
+.
+└── src/
+    ├── models/
+    │   ├── bank-account.ts
+    │   └── money-transaction.ts
+    ├── bank-account/
+    │   ├── dtos/
+    │   │   └── bank-account.dto.ts
+    │   ├── controllers/
+    │   │   └── bank-account.controller.ts
+    │   ├── services/
+    │   │   └── bank-account.service.ts
+    │   └── repository/
+    │       └── bank-account.repository.ts
+    └── money-transaction/
+        ├── controllers/
+        │   └── money-transaction.controller.ts
+        ├── services/
+        │   └── money-transaction.service.ts
+        └── repository/
+            └── money-transaction.repository.ts
+```
+

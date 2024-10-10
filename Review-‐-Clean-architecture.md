@@ -226,6 +226,9 @@ On peut également décider de séparer les fichiers par branche métier: tout c
 
 Les deux systèmes ont leurs pour et leurs contre. J'ai personnellement une préférence pour la solution A lorsque la solution a des règles métier compliquées, et la solution B lorsque je suis sûr qu'il n'y a qu'un seul système de persistance et que le métier n'est pas trop farfelu.
 
+
+🛑 Arrêtons nous ici pour la conception. L'utilisation d'interfaces est un énorme plus si jamais tu veux aller plus loin, mais c'est ici déjà un bon début.
+
 ## 🔶 Tests
 
 ⏳ Je ferai un guide plus détaillé sur les règles des tests unitaires
@@ -250,3 +253,20 @@ Pour les fichiers de test, ils sont placés au même endroit que les fichiers co
         │   └── money-transaction.repository.ts
         └── money-transaction.module.ts
 ```
+
+
+## 🔶 Ressources utiles pour la conception
+
+Beaucoup de mes réflexions suivent les principes SOLID ([wiki ici](https://fr.wikipedia.org/wiki/SOLID_(informatique))). Il s'agit d'un groupe de 5 règles qui, si respectées, permettent une conception technique (classes et interactions entre classes) efficace en évitant par la conception un bon nombre de problème. 
+
+Concevoir une architecture n'a pas les mêmes règles qu'une conception technique, mais la philosophie de certaines de ces règles peuvent également s'appliquer à l'architecture:
+- éclater le code en plein de classe, un fichier par classe.
+- un module par branche métier si possible
+- une classe ne doit avoir qu'une et une seule responsabilité
+  - controller = transition extérieur/intérieur
+  - service = manipuler règles métier uniquement
+  - repository = transition intérieur/persistance
+- un objet différent par responsabilité
+  - DTO = représente la donnée à transférer à l'extérieur
+  - Model = représente la donnée et règles métier
+  - Entity = représente la donnée à persister

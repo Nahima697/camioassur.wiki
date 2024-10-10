@@ -150,7 +150,7 @@ Enfin, tous les acteurs sont appelés dans le sens inverse, chacun transformant 
 - le service reçoit le Model du repository, il peut prendre d'autres actions ou retourne un Model au controller (pas forcément le même Model)
 - le controller reçoit le Model du service, le convertit/crée un DTO en fonction et envoie la réponse au front-end.
 
-### 🔷 Et d'un point de vue du code ?
+## 🔶 Organisation du code
 
 Pour commencer simplement, on crée un dossier `src` qui contiendra notre code source.
 
@@ -195,7 +195,7 @@ Par exemple, lorsqu'on veut gérer plusieurs systèmes de persistance, on crée 
         └── money-transaction.repository.ts
 ```
 
-On peut également décider de séparer les fichiers par branche métier: tout ce qui concerne les BankAccount ensemble (solution B). Ce système est très répandu dans les API écrites en Typescript. Attention cependant, cela devient plus compliqué à gérer lorsque un service doit manipuler plusieurs objets métiers différents. Dans ce cas, on peut également placer les DTOs dans ces branches de dossier.
+On peut également décider de séparer les fichiers par branche métier: tout ce qui concerne les BankAccount ensemble (solution B). Ce système est très répandu dans les API écrites en Typescript puisqu'elle permet de mieux gérer ses modules. Attention cependant, cela devient plus compliqué à gérer lorsque un service doit manipuler plusieurs objets métiers différents. Dans ce cas, on peut également placer les DTOs dans ces branches de dossier.
 
 ```
 //solution B
@@ -211,14 +211,42 @@ On peut également décider de séparer les fichiers par branche métier: tout c
     │   │   └── bank-account.controller.ts
     │   ├── services/
     │   │   └── bank-account.service.ts
-    │   └── repository/
-    │       └── bank-account.repository.ts
+    │   ├── repository/
+    │   │   └── bank-account.repository.ts
+    │   └── bank-account.module.ts
     └── money-transaction/
         ├── controllers/
         │   └── money-transaction.controller.ts
         ├── services/
         │   └── money-transaction.service.ts
-        └── repository/
-            └── money-transaction.repository.ts
+        ├── repository/
+        │   └── money-transaction.repository.ts
+        └── money-transaction.module.ts
 ```
 
+Les deux systèmes ont leurs pour et leurs contre. J'ai personnellement une préférence pour la solution A lorsque la solution a des règles métier compliquées, et la solution B lorsque je suis sûr qu'il n'y a qu'un seul système de persistance et que le métier n'est pas trop farfelu.
+
+## 🔶 Tests
+
+⏳ Je ferai un guide plus détaillé sur les règles des tests unitaires
+
+Pour les fichiers de test, ils sont placés au même endroit que les fichiers contenant le code à tester. De cette façon, il est facile de repérer où ils se trouvent et ça permet de savoir rapidement si des tests existent pour tel ou tel fichier.
+
+```
+//avec la solution B
+.
+└── src/
+    ├── models/
+    │   ├── bank-account.ts
+    │   └── money-transaction.ts
+    └── money-transaction/
+        ├── controllers/
+        │   ├── money-transaction.controller.spec.ts
+        │   └── money-transaction.controller.ts
+        ├── services/
+        │   ├── money-transaction.service.spec.ts
+        │   └── money-transaction.service.ts
+        ├── repository/
+        │   └── money-transaction.repository.ts
+        └── money-transaction.module.ts
+```
